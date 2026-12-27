@@ -24,23 +24,3 @@ export const User = sequelize.define(
         timestamps: false,
     }
 );
-
-export const Token = sequelize.define(
-    "Token",
-    {
-        Id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-        },
-        SignedToken: {
-            type: DataTypes.STRING(255),
-            allowNull: false,
-        }
-    },
-    {
-        tableName: "tokens",
-        timestamps: false,
-    }
-);
-
