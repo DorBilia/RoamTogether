@@ -1,5 +1,6 @@
 import { IANAZone } from "luxon";
 import { z } from "zod";
+import { SUPPORTED_CURRENCIES } from "../../services/rates.js";
 
 const MAX_DECIMAL_10_2 = 99999999.99;
 
@@ -17,8 +18,8 @@ export const priceSchema = z.number().nonnegative().max(MAX_DECIMAL_10_2);
 export const currencySchema = z
     .string()
     .trim()
-    .regex(/^[a-z]{3}$/i, "Currency must be a 3-letter ISO code")
-    .transform((val) => val.toUpperCase());
+    .toUpperCase()
+    .refine((code) => SUPPORTED_CURRENCIES.has(code), "Unsupported currency");
 
 const itemBodySchema = z
     .object({

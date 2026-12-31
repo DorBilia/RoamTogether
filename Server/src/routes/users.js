@@ -1,36 +1,14 @@
 import { Router } from "express";
+import { addMember, listMembers, removeMember, updateMemberRole } from "../controllers/users.js";
+import { requireTripRole } from "../middleware/auth.js";
+import { validateBody } from "../middleware/validate.js";
 import { addTripUserDTO, updateTripUserRoleDTO } from "./DTO/users.js";
 
 export const usersRouter = Router();
 
-usersRouter.get("/api/trips/:tripId/users", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-usersRouter.post("/api/trips/:tripId/users", (req, res) => {
-    const parsed = addTripUserDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
-
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-usersRouter.put("/api/trips/:tripId/users/:userId", (req, res) => {
-    const parsed = updateTripUserRoleDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
-
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-usersRouter.delete("/api/trips/:tripId/users/:userId", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
+usersRouter.get("/api/trips/:tripId/members", requireTripRole("Viewer"), listMembers);
+usersRouter.post("/api/trips/:tripId/members", requireTripRole("Editor"), validateBody(addTripUserDTO), addMember);
+usersRouter.put("/api/trips/:tripId/members/:userId", requireTripRole("Editor"), validateBody(updateTripUserRoleDTO), updateMemberRole);
+usersRouter.delete("/api/trips/:tripId/members/:userId", requireTripRole("Editor"), removeMember);
 
 export default usersRouter;

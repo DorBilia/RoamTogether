@@ -1,9 +1,9 @@
 import { sequelize } from "../models/database.js";
 import { Expense } from "../models/expenses.js";
-import { ATTRACTION_TYPE_ID, Item } from "../models/items.js";
+import { ATTRACTION_TYPE_ID } from "../models/items.js";
 import { Proposal, Vote } from "../models/proposals.js";
 import { Trip, TripMember } from "../models/trips.js";
-import { sumInAgorot } from "../services/rates.js";
+import { convertToAgorot } from "../services/rates.js";
 import { toUtcRange, utcToLocal } from "../services/time.js";
 import { createHttpError } from "./auth.js";
 import { getItemWithConflicts, saveNewItem } from "./items.js";
@@ -54,10 +54,9 @@ async function assertWithinBudget(tripId, price, currency) {
         return;
     }
 
-    const expenses = await Expense.findAll({
-        include: { model: Item, where: { TripId: tripId }, attributes: [] },
-    });
-    const total = await sumInAgorot([...expenses, { amount: price, currency }]);
+    const expenses = await Expense.findAll({ where: { TripId: tripId } });
+    const amounts = await convertToAgorot([...expenses, { amount: price, currency }]);
+    const total = amounts.reduce((sum, amount) => sum + amount, 0);
     if (total > Math.round(Budget * 100)) {
         throw createHttpError(409, "The estimated price exceeds the remaining budget");
     }

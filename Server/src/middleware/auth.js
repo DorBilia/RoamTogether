@@ -20,7 +20,7 @@ function requireRole(role, loadTripId) {
     return async (req, res, next) => {
         req.userId = decodeToken(req.headers.authorization).userId;
         req.tripId = await loadTripId(req);
-        await checkRole(req.headers.authorization, req.tripId, role);
+        req.role = await checkRole(req.headers.authorization, req.tripId, role);
         next();
     };
 }

@@ -42,10 +42,14 @@ export async function getItemWithConflicts(tripId, itemId) {
     };
 }
 
-async function toItemFields(data) {
-    if (!(await ItemType.findByPk(data.item_type_id))) {
+export async function assertItemType(itemTypeId) {
+    if (!(await ItemType.findByPk(itemTypeId))) {
         throw createHttpError(400, "Unknown item type");
     }
+}
+
+async function toItemFields(data) {
+    await assertItemType(data.item_type_id);
     return {
         ItemTypeId: data.item_type_id,
         Title: data.title,
@@ -59,6 +63,7 @@ export async function saveNewItem(tripId, data, transaction) {
     if (data.price != null) {
         await Expense.create(
             {
+                TripId: tripId,
                 type: data.item_type_id,
                 item: item.Id,
                 amount: data.price,
@@ -106,7 +111,7 @@ export async function updateItem(req, res) {
             await item.Expense.update({ type, amount: price, currency }, { transaction });
         } else {
             await Expense.create(
-                { type, item: item.Id, amount: price, currency, description: title },
+                { TripId: req.tripId, type, item: item.Id, amount: price, currency, description: title },
                 { transaction }
             );
         }

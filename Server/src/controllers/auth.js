@@ -98,7 +98,7 @@ export async function checkRole(token, tripId, requiredRole) {
         throw createHttpError(403, "Insufficient permissions for this trip");
     }
 
-    return true;
+    return membership.Role;
 }
 
 
