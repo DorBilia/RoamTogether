@@ -1,12 +1,17 @@
+import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { UniqueConstraintError } from "sequelize";
 import { TripMember } from "../models/trips.js";
+import { User } from "../models/users.js";
+
+const SALT_ROUNDS = 10;
 const ROLE_LEVELS = Object.freeze({
     Viewer: 1,
     Editor: 2,
     Admin: 3,
 });
 
-function createHttpError(status, message) {
+export function createHttpError(status, message) {
     const error = new Error(message);
     error.status = status;
     return error;
@@ -109,4 +114,32 @@ export function requireEditor(token, tripId) {
 
 export function requireAdmin(token, tripId) {
     return checkRole(token, tripId, "Admin");
+}
+
+
+export async function signup(req, res) {
+    const { email, password } = req.body;
+    const PasswordHash = await bcrypt.hash(password, SALT_ROUNDS);
+
+    try {
+        const user = await User.create({ Email: email, PasswordHash });
+        res.status(201).json({ id: user.Id, email: user.Email });
+    } catch (err) {
+        if (err instanceof UniqueConstraintError) {
+            throw createHttpError(400, "Email is already registered");
+        }
+        throw err;
+    }
+}
+
+
+export async function login(req, res) {
+    const { email, password } = req.body;
+    const user = await User.findOne({ where: { Email: email } });
+
+    if (!user || !(await bcrypt.compare(password, user.PasswordHash))) {
+        throw createHttpError(401, "Invalid email or password");
+    }
+
+    res.json({ token: signToken(user.Id), id: user.Id, email: user.Email });
 }

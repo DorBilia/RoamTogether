@@ -7,8 +7,9 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
     ports:
-      - ${MYSQL_HOST}:${MYSQL_PORT}:${MYSQL_PORT}
+      - ${MYSQL_HOST}:${MYSQL_PORT}:3306
     volumes:
       - mysql_data:/var/lib/mysql
 

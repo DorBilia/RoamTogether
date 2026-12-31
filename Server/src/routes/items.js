@@ -1,56 +1,28 @@
 import { Router } from "express";
-import { createFileDTO, createItemDTO, updateItemDTO } from "./DTO/items.js";
+import {
+    createItem,
+    deleteFile,
+    deleteItem,
+    downloadFile,
+    listItemTypes,
+    updateItem,
+    uploadItemFile,
+} from "../controllers/items.js";
+import { authenticate, requireFileRole, requireItemRole, requireTripRole } from "../middleware/auth.js";
+import { uploadFile } from "../middleware/upload.js";
+import { validateBody } from "../middleware/validate.js";
+import { createItemDTO, updateItemDTO } from "./DTO/items.js";
 
 export const itemsRouter = Router();
 
-itemsRouter.get("/api/item-types", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
+itemsRouter.get("/api/item-types", authenticate, listItemTypes);
 
-itemsRouter.post("/api/trips/:tripId/items", (req, res) => {
-    const parsed = createItemDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
+itemsRouter.post("/api/trips/:tripId/items", requireTripRole("Editor"), validateBody(createItemDTO), createItem);
+itemsRouter.put("/api/trips/:tripId/items/:itemId", requireTripRole("Editor"), validateBody(updateItemDTO), updateItem);
+itemsRouter.delete("/api/trips/:tripId/items/:itemId", requireTripRole("Editor"), deleteItem);
 
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-itemsRouter.put("/api/trips/:tripId/items/:itemId", (req, res) => {
-    const parsed = updateItemDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
-
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-itemsRouter.delete("/api/trips/:tripId/items/:itemId", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-itemsRouter.post("/api/trips/:tripId/items/:itemId/files", (req, res) => {
-    const parsed = createFileDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
-
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-itemsRouter.get("/api/trips/:tripId/items/:itemId/files/:fileId", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-itemsRouter.delete("/api/trips/:tripId/items/:itemId/files/:fileId", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
+itemsRouter.post("/api/items/:itemId/files", requireItemRole("Editor"), uploadFile, uploadItemFile);
+itemsRouter.get("/api/files/:fileId", requireFileRole("Viewer"), downloadFile);
+itemsRouter.delete("/api/files/:fileId", requireFileRole("Editor"), deleteFile);
 
 export default itemsRouter;
