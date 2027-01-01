@@ -18,7 +18,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+async function send(path: string, method: string, body?: unknown): Promise<Response> {
   const token = getSession()?.token
   const headers = new Headers()
   if (token) headers.set('Authorization', `Bearer ${token}`)
@@ -31,23 +31,34 @@ export async function request<T>(path: string, method = 'GET', body?: unknown): 
     throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
   }
 
-  if (response.status === 204) {
-    return undefined as T
-  }
-
-  const data = await response.json().catch(() => null)
   if (response.ok) {
-    return data as T
+    return response
   }
 
   if (response.status === 401 && token) {
     endSession()
   }
-  if (response.status >= 500) {
+  const error: ErrorBody | null = await response.json().catch(() => null)
+  if (response.status >= 500 && !(response.status === 503 && error?.error)) {
     throw new ApiError(response.status, 'The server is not responding. Try again in a moment.')
   }
-  const error = data as ErrorBody | null
   throw new ApiError(response.status, error?.error ?? 'The request failed. Try again.', error?.details)
+}
+
+export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const response = await send(path, method, body)
+  return response.status === 204 ? (undefined as T) : response.json()
+}
+
+// A plain link can't send the login token
+export async function downloadFile(id: number, name: string) {
+  const response = await send(`/files/${id}`, 'GET')
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  URL.revokeObjectURL(url)
 }
 
 export async function login(email: string, password: string) {

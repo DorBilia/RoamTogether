@@ -17,3 +17,7 @@ function groupTimeZones() {
 }
 
 export const groupedTimeZones = groupTimeZones()
+
+export function zoneCity(id: string) {
+  return id.slice(id.lastIndexOf('/') + 1).replaceAll('_', ' ')
+}

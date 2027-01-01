@@ -1,0 +1,23 @@
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed #cad5e2;
+  border-radius: 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.notice h2 {
+  font-size: 1.125rem;
+  color: var(--text-strong);
+}
+
+.notice .button-secondary {
+  margin-top: 0.5rem;
+}
+
+.loading {
+  color: var(--text-muted);
+}

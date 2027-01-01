@@ -1,20 +1,24 @@
-import { Calendar, MapPin, Send, Users } from 'lucide-react'
-import { ROLE_LABELS, formatDateRange, formatShekels, type TripSummary } from '../trips'
+import { Calendar, ChevronRight, MapPin, Send, Users } from 'lucide-react'
+import { Link } from 'react-router'
+import { formatDateRange, formatMoney, formatTravelers, type TripSummary } from '../trips'
+import { RoleBadge } from './RoleBadge'
 import './TripCard.css'
 
 const COVER_COUNT = 3
 
 export function TripCard({ trip }: { trip: TripSummary }) {
-  const travelers = trip.member_count === 1 ? '1 traveler' : `${trip.member_count} travelers`
-
   return (
     <article className="trip-card">
       <div className={`trip-cover trip-cover-${trip.id % COVER_COUNT}`}>
-        <span className={`role-badge role-${trip.role.toLowerCase()}`}>{ROLE_LABELS[trip.role]}</span>
+        <RoleBadge role={trip.role} />
         <Send className="trip-cover-icon" size={40} strokeWidth={1.5} aria-hidden />
       </div>
       <div className="trip-body">
-        <h2>{trip.name}</h2>
+        <h2>
+          <Link to={`/trips/${trip.id}`} className="trip-link">
+            {trip.name}
+          </Link>
+        </h2>
         <p className="trip-detail">
           <MapPin size={16} aria-hidden />
           <span>{trip.destination}</span>
@@ -26,15 +30,18 @@ export function TripCard({ trip }: { trip: TripSummary }) {
         <div className="trip-footer">
           <span className="trip-travelers">
             <Users size={16} aria-hidden />
-            {travelers}
+            {formatTravelers(trip.member_count)}
           </span>
-          {trip.budget === null ? (
-            <span>No budget</span>
-          ) : (
-            <span>
-              Budget <strong>{formatShekels(trip.budget)}</strong>
-            </span>
-          )}
+          <span className="trip-budget">
+            {trip.budget === null ? (
+              'No budget'
+            ) : (
+              <span>
+                Budget <strong>{formatMoney(trip.budget, 'ILS')}</strong>
+              </span>
+            )}
+            <ChevronRight size={16} aria-hidden />
+          </span>
         </div>
       </div>
     </article>

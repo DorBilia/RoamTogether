@@ -52,11 +52,11 @@ export function CreateTripPage() {
 
     setPending(true)
     try {
-      await request<Trip>('/trips', 'POST', {
+      const trip = await request<Trip>('/trips', 'POST', {
         ...values,
         budget: values.budget ? Number(values.budget) : null,
       })
-      navigate('/')
+      navigate(`/trips/${trip.id}`)
     } catch (err) {
       if (!(err instanceof ApiError)) throw err
       if (!showErrors(err.fieldErrors)) setErrors({ form: err.message })

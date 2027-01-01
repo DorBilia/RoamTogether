@@ -1,10 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { AppLayout } from './components/AppLayout'
+import { AppLayout, PageContainer } from './components/AppLayout'
 import { RequireGuest, RequireSession } from './components/RouteGuards'
+import { ComingSoonPage } from './pages/ComingSoonPage'
 import { CreateTripPage } from './pages/CreateTripPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { SignupPage } from './pages/SignupPage'
+import { TripPage } from './pages/TripPage'
 
 function App() {
   return (
@@ -16,8 +18,14 @@ function App() {
         </Route>
         <Route element={<RequireSession />}>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/trips/create" element={<CreateTripPage />} />
+            <Route element={<PageContainer />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/trips/create" element={<CreateTripPage />} />
+              <Route path="/trips/:tripId/items/create" element={<ComingSoonPage title="Add item" />} />
+              <Route path="/trips/:tripId/expenses" element={<ComingSoonPage title="Expenses" />} />
+              <Route path="/trips/:tripId/members" element={<ComingSoonPage title="Members" />} />
+            </Route>
+            <Route path="/trips/:tripId" element={<TripPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

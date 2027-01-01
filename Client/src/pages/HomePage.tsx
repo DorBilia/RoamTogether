@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react'
 import { Link } from 'react-router'
+import { ErrorNotice, Loading, Notice } from '../components/Notice'
 import { TripCard } from '../components/TripCard'
 import type { TripSummary } from '../trips'
 import { useRequest } from '../useRequest'
@@ -21,26 +22,14 @@ export function HomePage() {
         </Link>
       </div>
 
-      {error && (
-        <div className="notice" role="alert">
-          <p>{error}</p>
-          <button type="button" className="button-secondary" onClick={retry}>
-            Try again
-          </button>
-        </div>
-      )}
+      {error && <ErrorNotice message={error} onRetry={retry} />}
 
-      {!trips && !error && (
-        <p className="home-loading" role="status">
-          Loading your trips…
-        </p>
-      )}
+      {!trips && !error && <Loading>Loading your trips…</Loading>}
 
       {trips?.length === 0 && (
-        <div className="notice">
-          <h2>No trips yet</h2>
+        <Notice title="No trips yet">
           <p>Create one, or ask a friend to add you to theirs using your email.</p>
-        </div>
+        </Notice>
       )}
 
       {trips && trips.length > 0 && (

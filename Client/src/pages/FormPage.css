@@ -3,15 +3,6 @@
   margin: 0 auto;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-bottom: 1.25rem;
-  font-size: 0.9375rem;
-  color: var(--text-muted);
-}
-
 .form-subtitle {
   margin-top: 0.5rem;
   color: var(--text-muted);
