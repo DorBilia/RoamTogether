@@ -55,6 +55,21 @@ export interface BudgetSummary {
   status: 'ok' | 'warning' | 'over' | null
 }
 
+export interface Expense {
+  id: number
+  item_type_id: number
+  item_id: number | null
+  amount: number
+  currency: string
+  amount_ils: number
+  description: string | null
+}
+
+export interface ExpenseReport extends BudgetSummary {
+  expenses: Expense[]
+  categories: { item_type_id: number; total: number }[]
+}
+
 export const ROLE_LABELS: Record<Role, string> = {
   Admin: 'Manager',
   Editor: 'Editor',

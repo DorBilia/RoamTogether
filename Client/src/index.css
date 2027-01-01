@@ -26,6 +26,7 @@
 body,
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
@@ -148,6 +149,14 @@ textarea {
   background: var(--danger-surface);
   font-size: 0.9375rem;
   color: var(--danger);
+}
+
+.form-success {
+  padding: 0.75rem 0.875rem;
+  border-radius: 8px;
+  background: #e6f2f1;
+  font-size: 0.9375rem;
+  color: var(--accent-hover);
 }
 
 .button-primary,

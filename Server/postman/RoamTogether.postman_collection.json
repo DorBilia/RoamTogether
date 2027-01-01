@@ -1909,6 +1909,68 @@
       "name": "Expenses",
       "item": [
         {
+          "name": "Exchange rate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"fixed rate\", () => pm.expect(body).to.eql({ currency: \"EUR\", rate: 4 }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/EUR",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "EUR"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Exchange rate - unsupported currency",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/ZZZ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "ZZZ"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Create budget trip",
           "event": [
             {

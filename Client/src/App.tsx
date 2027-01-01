@@ -1,9 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AppLayout, PageContainer } from './components/AppLayout'
 import { RequireGuest, RequireSession } from './components/RouteGuards'
+import { AddExpensePage } from './pages/AddExpensePage'
 import { AddItemPage } from './pages/AddItemPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { CreateTripPage } from './pages/CreateTripPage'
+import { EditExpensePage } from './pages/EditExpensePage'
+import { ExpensesPage } from './pages/ExpensesPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { SignupPage } from './pages/SignupPage'
@@ -23,7 +26,9 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/trips/create" element={<CreateTripPage />} />
               <Route path="/trips/:tripId/items/create" element={<AddItemPage />} />
-              <Route path="/trips/:tripId/expenses" element={<ComingSoonPage title="Expenses" />} />
+              <Route path="/trips/:tripId/expenses" element={<ExpensesPage />} />
+              <Route path="/trips/:tripId/expenses/create" element={<AddExpensePage />} />
+              <Route path="/trips/:tripId/expenses/:expenseId/edit" element={<EditExpensePage />} />
               <Route path="/trips/:tripId/members" element={<ComingSoonPage title="Members" />} />
             </Route>
             <Route path="/trips/:tripId" element={<TripPage />} />

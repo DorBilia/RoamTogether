@@ -7,7 +7,8 @@ import { TimeZoneField } from '../components/TimeZoneField'
 import { focusFirstError, getInput, readForm } from '../forms'
 import { AMOUNT_ERROR, AMOUNT_INPUT } from '../money'
 import type { Trip } from '../trips'
-import './FormPage.css'
+import '../components/FormCard.css'
+import '../components/TripScreen.css'
 
 const FIELDS = ['name', 'destination', 'start_date', 'end_date', 'timezone', 'budget'] as const
 type FieldName = (typeof FIELDS)[number]
@@ -55,14 +56,18 @@ export function CreateTripPage() {
   }
 
   return (
-    <div className="form-page">
+    <div className="trip-screen trip-screen-narrow">
       <Link to="/" className="back-link">
         <ChevronLeft size={16} aria-hidden />
         All trips
       </Link>
-      <p className="eyebrow">New trip</p>
-      <h1>Create a trip</h1>
-      <p className="form-subtitle">Name it, pick the dates, and set a budget for the group.</p>
+      <div className="screen-heading">
+        <div>
+          <p className="eyebrow">New trip</p>
+          <h1>Create a trip</h1>
+          <p className="form-subtitle">Name it, pick the dates, and set a budget for the group.</p>
+        </div>
+      </div>
 
       <form className="form-card" onSubmit={handleSubmit} noValidate>
         <TextField label="Trip name" name="name" maxLength={100} autoComplete="off" error={errors.name} />

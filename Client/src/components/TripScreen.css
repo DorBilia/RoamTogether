@@ -1,0 +1,26 @@
+.trip-screen {
+  margin: 0 auto;
+}
+
+.trip-screen-narrow {
+  max-width: 40rem;
+}
+
+.trip-screen-medium {
+  max-width: 48rem;
+}
+
+.screen-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.form-subtitle {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}

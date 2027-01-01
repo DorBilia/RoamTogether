@@ -1,19 +1,17 @@
-import { ChevronLeft } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { ApiError, request, uploadFile } from '../api'
 import { SelectField, TextAreaField, TextField } from '../components/Field'
 import { FilePicker } from '../components/FilePicker'
-import { ErrorNotice, Loading, Notice } from '../components/Notice'
 import { PriceField } from '../components/PriceField'
 import { TimeZoneField } from '../components/TimeZoneField'
+import { TripScreen } from '../components/TripScreen'
 import { focusFirstError, getInput, readForm } from '../forms'
 import { FLIGHT_TYPE_ID, ITEM_TYPES, STAY_TYPE_ID } from '../itemTypes'
 import { AMOUNT_ERROR } from '../money'
 import { localToUtc } from '../timeZones'
-import type { Item, Trip, TripDetails } from '../trips'
-import { useRequest } from '../useRequest'
-import './FormPage.css'
+import type { Item, Trip } from '../trips'
+import '../components/FormCard.css'
 
 const FIELDS = [
   'item_type_id',
@@ -256,30 +254,14 @@ function AddItemForm({ trip }: { trip: Trip }) {
 }
 
 export function AddItemPage() {
-  const { tripId } = useParams()
-  const { data: trip, error, retry } = useRequest<TripDetails>(`/trips/${tripId}`)
-
   return (
-    <div className="form-page">
-      <Link to={`/trips/${tripId}`} className="back-link">
-        <ChevronLeft size={16} aria-hidden />
-        Back
-      </Link>
-      {error && <ErrorNotice message={error} onRetry={retry} />}
-      {!trip && !error && <Loading>Loading the trip…</Loading>}
-      {trip?.role === 'Viewer' && (
-        <Notice title="You can only view this trip">
-          <p>Ask a manager or an editor to add items, or to change your role.</p>
-        </Notice>
-      )}
-      {trip && trip.role !== 'Viewer' && (
-        <>
-          <p className="eyebrow">{trip.name}</p>
-          <h1>Add itinerary item</h1>
-          <p className="form-subtitle">Add an activity, booking, meal, or any detail your crew should know.</p>
-          <AddItemForm trip={trip} />
-        </>
-      )}
-    </div>
+    <TripScreen
+      title="Add itinerary item"
+      subtitle="Add an activity, booking, meal, or any detail your crew should know."
+      width="narrow"
+      editorsOnly
+    >
+      {(trip) => <AddItemForm trip={trip} />}
+    </TripScreen>
   )
 }

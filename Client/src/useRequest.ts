@@ -29,6 +29,11 @@ export function useRequest<T>(path: string) {
     setAttempt((count) => count + 1)
   }
 
+  // Unlike retry, keeps showing the current data until the new data arrives
+  function reload() {
+    setAttempt((count) => count + 1)
+  }
+
   const current: Result<T> = result.path === path ? result : { path }
-  return { data: current.data, error: current.error, retry }
+  return { data: current.data, error: current.error, retry, reload }
 }

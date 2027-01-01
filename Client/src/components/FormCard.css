@@ -1,17 +1,6 @@
-.form-page {
-  max-width: 40rem;
-  margin: 0 auto;
-}
-
-.form-subtitle {
-  margin-top: 0.5rem;
-  color: var(--text-muted);
-}
-
 .form-card {
   display: grid;
   gap: 1.25rem;
-  margin-top: 1.75rem;
   padding: clamp(1.25rem, 4vw, 1.75rem);
   border: 1px solid var(--border);
   border-radius: 16px;

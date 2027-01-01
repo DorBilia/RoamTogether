@@ -2,7 +2,7 @@ import { UniqueConstraintError } from "sequelize";
 import { Expense } from "../models/expenses.js";
 import { Item, ItemType } from "../models/items.js";
 import { summarizeBudget } from "../services/budget.js";
-import { convertToAgorot } from "../services/rates.js";
+import { convertToAgorot, getRate, SUPPORTED_CURRENCIES } from "../services/rates.js";
 import { createHttpError } from "./auth.js";
 import { assertItemType } from "./items.js";
 
@@ -27,6 +27,14 @@ async function findTripExpense(req) {
         throw createHttpError(404, "Expense not found");
     }
     return expense;
+}
+
+export async function getCurrencyRate(req, res) {
+    const { currency } = req.params;
+    if (!SUPPORTED_CURRENCIES.has(currency)) {
+        throw createHttpError(404, "Unsupported currency");
+    }
+    res.json({ currency, rate: await getRate(currency) });
 }
 
 export async function listExpenses(req, res) {
