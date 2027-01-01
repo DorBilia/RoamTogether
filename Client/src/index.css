@@ -49,7 +49,8 @@ a:hover {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -104,7 +105,8 @@ input {
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 0.75rem 0.875rem;
   border: 1px solid var(--border);
@@ -113,13 +115,19 @@ input {
   color: var(--text-strong);
 }
 
-.field input:focus-visible {
+.field input:focus-visible,
+.field select:focus-visible {
   border-color: var(--accent);
   outline-offset: 0;
 }
 
-.field input[aria-invalid='true'] {
+.field [aria-invalid='true'] {
   border-color: var(--danger);
+}
+
+.field-hint {
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
 .field-error {
@@ -135,19 +143,38 @@ input {
   color: var(--danger);
 }
 
-.button-primary {
+.button-primary,
+.button-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0 1.25rem;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--accent);
-  color: #fff;
   font-weight: 600;
   cursor: pointer;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-secondary {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  text-decoration: none;
+}
+
+.button-secondary:hover {
+  background: var(--background);
 }
 
 .button-primary:hover:not(:disabled) {

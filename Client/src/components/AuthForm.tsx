@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ApiError } from '../api'
 import { Brand } from './Brand'
+import { TextField } from './Field'
 import './AuthForm.css'
 
 interface AuthFormProps {
@@ -81,44 +82,27 @@ export function AuthForm({
         <p className="auth-subtitle">{subtitle}</p>
 
         <form onSubmit={handleSubmit} noValidate>
-          <div className="field">
-            <label htmlFor="email">Email</label>
-            <input
-              ref={emailRef}
-              id="email"
-              type="email"
-              autoComplete="email"
-              maxLength={50}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email && 'email-error'}
-            />
-            {errors.email && (
-              <p id="email-error" className="field-error">
-                {errors.email}
-              </p>
-            )}
-          </div>
-
-          <div className="field">
-            <label htmlFor="password">Password</label>
-            <input
-              ref={passwordRef}
-              id="password"
-              type="password"
-              autoComplete={passwordAutoComplete}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              aria-invalid={Boolean(errors.password)}
-              aria-describedby={errors.password && 'password-error'}
-            />
-            {errors.password && (
-              <p id="password-error" className="field-error">
-                {errors.password}
-              </p>
-            )}
-          </div>
+          <TextField
+            ref={emailRef}
+            label="Email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            maxLength={50}
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            error={errors.email}
+          />
+          <TextField
+            ref={passwordRef}
+            label="Password"
+            name="password"
+            type="password"
+            autoComplete={passwordAutoComplete}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            error={errors.password}
+          />
 
           {errors.form && (
             <p className="form-error" role="alert">

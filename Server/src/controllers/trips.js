@@ -34,7 +34,19 @@ export async function listTrips(req, res) {
         include: Trip,
         order: [[Trip, "Start_Date", "ASC"]],
     });
-    res.json(memberships.map(({ Trip: trip, Role }) => presentTrip(trip, Role)));
+    const counts = await TripMember.count({
+        attributes: ["TripId"],
+        where: { TripId: memberships.map(({ TripId }) => TripId) },
+        group: "TripId",
+    });
+    const memberCounts = new Map(counts.map(({ TripId, count }) => [TripId, count]));
+
+    res.json(
+        memberships.map(({ Trip: trip, Role }) => ({
+            ...presentTrip(trip, Role),
+            member_count: memberCounts.get(trip.Id),
+        }))
+    );
 }
 
 export async function createTrip(req, res) {
