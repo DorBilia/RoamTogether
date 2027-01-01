@@ -72,15 +72,6 @@ export function formatDateRange(start: string, end: string) {
   return dateFormat.formatRange(new Date(start), new Date(end))
 }
 
-export function formatMoney(amount: number, currency: string) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    currencyDisplay: currency === 'ILS' ? 'symbol' : 'code',
-    trailingZeroDisplay: 'stripIfInteger',
-  }).format(amount)
-}
-
 export function formatTravelers(count: number) {
   return count === 1 ? '1 traveler' : `${count} travelers`
 }

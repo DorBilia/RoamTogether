@@ -1,6 +1,7 @@
 import { Calendar, ChevronRight, MapPin, Send, Users } from 'lucide-react'
 import { Link } from 'react-router'
-import { formatDateRange, formatMoney, formatTravelers, type TripSummary } from '../trips'
+import { formatMoney } from '../money'
+import { formatDateRange, formatTravelers, type TripSummary } from '../trips'
 import { RoleBadge } from './RoleBadge'
 import './TripCard.css'
 

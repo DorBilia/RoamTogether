@@ -1,5 +1,6 @@
 import { Calendar, ChevronLeft, MapPin, Plus, ReceiptText, TriangleAlert, Users } from 'lucide-react'
-import { Link, useParams } from 'react-router'
+import { useEffect } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
 import { BudgetCard } from '../components/BudgetCard'
 import { CrewCard } from '../components/CrewCard'
 import { ErrorNotice, Loading, Notice } from '../components/Notice'
@@ -13,6 +14,13 @@ export function TripPage() {
   const { tripId } = useParams()
   const { data: trip, error, retry } = useRequest<TripDetails>(`/trips/${tripId}`)
   const { data: members } = useRequest<Member[]>(`/trips/${tripId}/members`)
+
+  const { hash } = useLocation()
+  const loaded = Boolean(trip)
+
+  useEffect(() => {
+    if (loaded && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'center' })
+  }, [loaded, hash])
 
   if (!trip) {
     return (

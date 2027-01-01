@@ -2,8 +2,9 @@ import { Download, FileText, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { ApiError, downloadFile } from '../api'
 import { FLIGHT_TYPE_ID, getItemType } from '../itemTypes'
+import { formatMoney } from '../money'
 import { zoneCity } from '../timeZones'
-import { formatMoney, type Conflict, type Item } from '../trips'
+import type { Conflict, Item } from '../trips'
 import './Timeline.css'
 
 const dayFormat = new Intl.DateTimeFormat('en-US', {
@@ -97,7 +98,7 @@ export function Timeline({ items, conflicts, tripZone }: TimelineProps) {
         const warnings = conflicts.filter(({ item_ids }) => item_ids[1] === item.id)
 
         return (
-          <li key={item.id} className="timeline-row">
+          <li key={item.id} id={`item-${item.id}`} className="timeline-row">
             <ItemTime item={item} tripZone={tripZone} />
             <span className="timeline-icon">
               <Icon size={16} aria-hidden />

@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { formatMoney, type BudgetSummary } from '../trips'
+import { formatMoney } from '../money'
+import type { BudgetSummary } from '../trips'
 import { useRequest } from '../useRequest'
 import './SideCard.css'
 

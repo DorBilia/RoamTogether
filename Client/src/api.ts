@@ -22,11 +22,12 @@ async function send(path: string, method: string, body?: unknown): Promise<Respo
   const token = getSession()?.token
   const headers = new Headers()
   if (token) headers.set('Authorization', `Bearer ${token}`)
-  if (body !== undefined) headers.set('Content-Type', 'application/json')
+  const isFormData = body instanceof FormData
+  if (body !== undefined && !isFormData) headers.set('Content-Type', 'application/json')
 
   let response: Response
   try {
-    response = await fetch(`/api${path}`, { method, headers, body: JSON.stringify(body) })
+    response = await fetch(`/api${path}`, { method, headers, body: isFormData ? body : JSON.stringify(body) })
   } catch {
     throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
   }
@@ -48,6 +49,12 @@ async function send(path: string, method: string, body?: unknown): Promise<Respo
 export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await send(path, method, body)
   return response.status === 204 ? (undefined as T) : response.json()
+}
+
+export async function uploadFile(itemId: number, file: File) {
+  const body = new FormData()
+  body.set('file', file)
+  await send(`/items/${itemId}/files`, 'POST', body)
 }
 
 // A plain link can't send the login token

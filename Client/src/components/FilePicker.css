@@ -1,0 +1,77 @@
+.field .file-drop {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px dashed #b6c2d2;
+  border-radius: 12px;
+  background: var(--background);
+  cursor: pointer;
+}
+
+.file-drop svg,
+.file-drop strong {
+  color: var(--accent);
+}
+
+.field .file-drop:hover,
+.field .file-drop-active {
+  border-color: var(--accent);
+}
+
+.field .file-drop-active {
+  background: #e6f2f1;
+}
+
+.file-drop:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.picked-files {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picked-files li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+}
+
+.picked-files svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.picked-files span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.picked-files button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.picked-files button svg {
+  color: var(--text-muted);
+}
+
+.picked-files button:hover {
+  background: var(--background);
+}

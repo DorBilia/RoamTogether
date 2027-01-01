@@ -12,7 +12,7 @@ function describedBy({ name, hint, error }: FieldProps) {
   return hint && `${name}-hint`
 }
 
-function Field({ label, name, hint, error, children }: FieldProps & { children: ReactNode }) {
+export function Field({ label, name, hint, error, children }: FieldProps & { children: ReactNode }) {
   return (
     <div className="field">
       <label htmlFor={name}>{label}</label>
@@ -46,6 +46,15 @@ export function SelectField({ label, name, hint, error, ...props }: FieldProps &
   return (
     <Field {...field}>
       <select {...props} id={name} name={name} aria-invalid={Boolean(error)} aria-describedby={describedBy(field)} />
+    </Field>
+  )
+}
+
+export function TextAreaField({ label, name, hint, error, ...props }: FieldProps & ComponentProps<'textarea'>) {
+  const field = { label, name, hint, error }
+  return (
+    <Field {...field}>
+      <textarea {...props} id={name} name={name} aria-invalid={Boolean(error)} aria-describedby={describedBy(field)} />
     </Field>
   )
 }
