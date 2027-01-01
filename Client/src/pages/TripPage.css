@@ -28,6 +28,13 @@
   color: inherit;
 }
 
+.trip-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+}
+
 .trip-hero :focus-visible {
   outline-color: #fff;
 }

@@ -1,11 +1,13 @@
-import { Download, FileText, TriangleAlert } from 'lucide-react'
+import { Download, FileText, Pencil, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
-import { ApiError, downloadFile } from '../api'
+import { Link } from 'react-router'
+import { ApiError, downloadFile, request } from '../api'
 import { FLIGHT_TYPE_ID, getItemType } from '../itemTypes'
 import { dateOf, formatDay, formatTime } from '../localTime'
 import { formatMoney } from '../money'
 import { zoneCity } from '../timeZones'
 import type { Conflict, Item } from '../trips'
+import { DeleteButton } from './DeleteButton'
 import './Timeline.css'
 
 function formatDuration(minutes: number) {
@@ -72,13 +74,36 @@ function FileButton({ file }: { file: Item['files'][number] }) {
   )
 }
 
+function ItemActions({ tripId, item, onDeleted }: { tripId: number; item: Item; onDeleted: () => void }) {
+  const path = `/trips/${tripId}/items/${item.id}`
+  return (
+    <div className="item-actions">
+      <Link to={`${path}/edit`} className="icon-button" aria-label={`Edit ${item.title}`} title="Edit">
+        <Pencil size={18} aria-hidden />
+      </Link>
+      <DeleteButton
+        label={`Delete ${item.title}`}
+        question={`Delete “${item.title}”?`}
+        detail="This also deletes its files and its expense. It can't be undone."
+        onConfirm={async () => {
+          await request(path, 'DELETE')
+          onDeleted()
+        }}
+      />
+    </div>
+  )
+}
+
 interface TimelineProps {
+  tripId: number
+  canEdit: boolean
+  onDeleted: () => void
   items: Item[]
   conflicts: Conflict[]
   tripZone: string
 }
 
-export function Timeline({ items, conflicts, tripZone }: TimelineProps) {
+export function Timeline({ tripId, canEdit, onDeleted, items, conflicts, tripZone }: TimelineProps) {
   const itemsById = new Map(items.map((item) => [item.id, item]))
 
   return (
@@ -100,7 +125,10 @@ export function Timeline({ items, conflicts, tripZone }: TimelineProps) {
                   <p className="item-price">{formatMoney(item.price, item.currency)}</p>
                 )}
               </div>
-              <h3>{item.title}</h3>
+              <div className="item-title">
+                <h3>{item.title}</h3>
+                {canEdit && <ItemActions tripId={tripId} item={item} onDeleted={onDeleted} />}
+              </div>
               {item.description && <p className="item-description">{item.description}</p>}
               {warnings.map(({ item_ids: [firstId], overlap_minutes }) => {
                 const first = itemsById.get(firstId)

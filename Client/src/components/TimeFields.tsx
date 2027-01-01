@@ -1,19 +1,28 @@
 import { useState } from 'react'
+import { dateOf, formatTime } from '../localTime'
 import type { TimeErrors } from '../timeRange'
-import type { Trip } from '../trips'
+import type { Item, Trip } from '../trips'
 import { TextField } from './Field'
 import { TimeZoneField } from './TimeZoneField'
 
 interface TimeFieldsProps {
   trip: Trip
+  item?: Item
   flight?: boolean
   errors: TimeErrors
 }
 
-export function TimeFields({ trip, flight = false, errors }: TimeFieldsProps) {
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
-  const suggestedZones = [...new Set([trip.timezone, Intl.DateTimeFormat().resolvedOptions().timeZone])]
+export function TimeFields({ trip, item, flight = false, errors }: TimeFieldsProps) {
+  const hasEnd = item && item.end_utc !== item.start_utc
+  const [startDate, setStartDate] = useState(item ? dateOf(item.start_local) : '')
+  const [endDate, setEndDate] = useState(hasEnd ? dateOf(item.end_local) : '')
+  const suggestedZones = [
+    ...new Set([
+      trip.timezone,
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      ...(item ? [item.start_tz, item.end_tz] : []),
+    ]),
+  ]
 
   return (
     <>
@@ -32,6 +41,7 @@ export function TimeFields({ trip, flight = false, errors }: TimeFieldsProps) {
           label={flight ? 'Departure time' : 'Start time'}
           name="start_time"
           type="time"
+          defaultValue={item && formatTime(item.start_local)}
           error={errors.start_time}
         />
       </div>
@@ -40,6 +50,7 @@ export function TimeFields({ trip, flight = false, errors }: TimeFieldsProps) {
           key="departure"
           label="Departure time zone"
           name="start_tz"
+          defaultValue={item?.start_tz}
           suggested={suggestedZones}
           error={errors.start_tz}
         />
@@ -58,6 +69,7 @@ export function TimeFields({ trip, flight = false, errors }: TimeFieldsProps) {
           label={flight ? 'Landing time' : 'End time (optional)'}
           name="end_time"
           type="time"
+          defaultValue={hasEnd ? formatTime(item.end_local) : undefined}
           error={errors.end_time}
         />
       </div>
@@ -66,6 +78,7 @@ export function TimeFields({ trip, flight = false, errors }: TimeFieldsProps) {
           key="landing"
           label="Landing time zone"
           name="end_tz"
+          defaultValue={item?.end_tz}
           suggested={suggestedZones}
           error={errors.end_tz}
         />
@@ -74,7 +87,7 @@ export function TimeFields({ trip, flight = false, errors }: TimeFieldsProps) {
           key="single"
           label="Time zone"
           name="start_tz"
-          defaultValue={trip.timezone}
+          defaultValue={item?.start_tz ?? trip.timezone}
           suggested={suggestedZones}
           error={errors.start_tz}
         />

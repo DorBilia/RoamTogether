@@ -1,5 +1,5 @@
-import { Calendar, ChevronLeft, Lightbulb, MapPin, Plus, ReceiptText, TriangleAlert, Users } from 'lucide-react'
-import { useEffect } from 'react'
+import { Calendar, ChevronLeft, Lightbulb, MapPin, Pencil, Plus, ReceiptText, TriangleAlert, Users } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { BudgetCard } from '../components/BudgetCard'
 import { CrewCard } from '../components/CrewCard'
@@ -12,10 +12,11 @@ import './TripPage.css'
 
 export function TripPage() {
   const { tripId } = useParams()
-  const { data: trip, error, retry } = useRequest<TripDetails>(`/trips/${tripId}`)
+  const { data: trip, error, retry, reload } = useRequest<TripDetails>(`/trips/${tripId}`)
   const { data: members } = useRequest<Member[]>(`/trips/${tripId}/members`)
 
   const { hash } = useLocation()
+  const [deletedItems, setDeletedItems] = useState(0)
   const loaded = Boolean(trip)
 
   useEffect(() => {
@@ -61,6 +62,12 @@ export function TripPage() {
                 <Calendar size={16} aria-hidden />
                 {formatDateRange(trip.start_date, trip.end_date)}
               </span>
+              {canEdit && (
+                <Link to={`/trips/${trip.id}/edit`} className="trip-edit">
+                  <Pencil size={16} aria-hidden />
+                  Edit trip
+                </Link>
+              )}
             </p>
           </div>
           <nav className="trip-actions" aria-label="Trip">
@@ -107,7 +114,17 @@ export function TripPage() {
           </div>
 
           {trip.items.length > 0 ? (
-            <Timeline items={trip.items} conflicts={trip.conflicts} tripZone={trip.timezone} />
+            <Timeline
+              tripId={trip.id}
+              canEdit={canEdit}
+              onDeleted={() => {
+                reload()
+                setDeletedItems((count) => count + 1)
+              }}
+              items={trip.items}
+              conflicts={trip.conflicts}
+              tripZone={trip.timezone}
+            />
           ) : (
             <Notice title="Nothing planned yet">
               <p>
@@ -120,7 +137,7 @@ export function TripPage() {
         </section>
 
         <aside className="trip-side">
-          <BudgetCard tripId={trip.id} />
+          <BudgetCard key={deletedItems} tripId={trip.id} />
           {members && <CrewCard tripId={trip.id} members={members} canManage={canEdit} />}
         </aside>
       </div>

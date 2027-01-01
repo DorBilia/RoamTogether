@@ -5,6 +5,8 @@ import { AddExpensePage } from './pages/AddExpensePage'
 import { AddItemPage } from './pages/AddItemPage'
 import { CreateTripPage } from './pages/CreateTripPage'
 import { EditExpensePage } from './pages/EditExpensePage'
+import { EditItemPage } from './pages/EditItemPage'
+import { EditTripPage } from './pages/EditTripPage'
 import { ExpensesPage } from './pages/ExpensesPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
@@ -26,7 +28,9 @@ function App() {
             <Route element={<PageContainer />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/trips/create" element={<CreateTripPage />} />
+              <Route path="/trips/:tripId/edit" element={<EditTripPage />} />
               <Route path="/trips/:tripId/items/create" element={<AddItemPage />} />
+              <Route path="/trips/:tripId/items/:itemId/edit" element={<EditItemPage />} />
               <Route path="/trips/:tripId/expenses" element={<ExpensesPage />} />
               <Route path="/trips/:tripId/expenses/create" element={<AddExpensePage />} />
               <Route path="/trips/:tripId/expenses/:expenseId/edit" element={<EditExpensePage />} />

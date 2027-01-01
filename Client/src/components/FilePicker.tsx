@@ -1,5 +1,6 @@
 import { FileText, Upload, X } from 'lucide-react'
 import { useState, type DragEvent } from 'react'
+import type { Item } from '../trips'
 import './FilePicker.css'
 
 const FILE_TYPES = ['application/pdf', 'image/jpeg', 'image/png']
@@ -10,12 +11,28 @@ function checkFile({ name, type, size }: File) {
   if (size > MAX_FILE_SIZE) return `“${name}” is over 10 MB`
 }
 
+type SavedFile = Item['files'][number]
+
 interface FilePickerProps {
   files: File[]
   onChange: (files: File[]) => void
+  savedFiles: SavedFile[]
+  onSavedChange: (files: SavedFile[]) => void
 }
 
-export function FilePicker({ files, onChange }: FilePickerProps) {
+function PickedFile({ name, onRemove }: { name: string; onRemove: () => void }) {
+  return (
+    <li>
+      <FileText size={16} aria-hidden />
+      <span>{name}</span>
+      <button type="button" aria-label={`Remove ${name}`} onClick={onRemove}>
+        <X size={16} aria-hidden />
+      </button>
+    </li>
+  )
+}
+
+export function FilePicker({ files, onChange, savedFiles, onSavedChange }: FilePickerProps) {
   const [dragging, setDragging] = useState(false)
   const [errors, setErrors] = useState<string[]>([])
 
@@ -59,20 +76,21 @@ export function FilePicker({ files, onChange }: FilePickerProps) {
           Drop files here or <strong>browse</strong>
         </span>
       </label>
-      {files.length > 0 && (
+      {savedFiles.length + files.length > 0 && (
         <ul className="picked-files">
+          {savedFiles.map((file) => (
+            <PickedFile
+              key={file.id}
+              name={file.name}
+              onRemove={() => onSavedChange(savedFiles.filter((other) => other !== file))}
+            />
+          ))}
           {files.map((file, index) => (
-            <li key={`${index}-${file.name}`}>
-              <FileText size={16} aria-hidden />
-              <span>{file.name}</span>
-              <button
-                type="button"
-                aria-label={`Remove ${file.name}`}
-                onClick={() => onChange(files.filter((other) => other !== file))}
-              >
-                <X size={16} aria-hidden />
-              </button>
-            </li>
+            <PickedFile
+              key={`new-${index}-${file.name}`}
+              name={file.name}
+              onRemove={() => onChange(files.filter((other) => other !== file))}
+            />
           ))}
         </ul>
       )}
