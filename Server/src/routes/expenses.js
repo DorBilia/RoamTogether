@@ -1,36 +1,14 @@
 import { Router } from "express";
+import { createExpense, deleteExpense, listExpenses, updateExpense } from "../controllers/expenses.js";
+import { requireTripRole } from "../middleware/auth.js";
+import { validateBody } from "../middleware/validate.js";
 import { createExpenseDTO, updateExpenseDTO } from "./DTO/expenses.js";
 
 export const expensesRouter = Router();
 
-expensesRouter.get("/api/trips/:tripId/expenses", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-expensesRouter.post("/api/trips/:tripId/expenses", (req, res) => {
-    const parsed = createExpenseDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
-
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-expensesRouter.put("/api/trips/:tripId/expenses/:expenseId", (req, res) => {
-    const parsed = updateExpenseDTO.safeParse(req.body);
-    if (!parsed.success) {
-        return res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
-    }
-
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
-
-expensesRouter.delete("/api/trips/:tripId/expenses/:expenseId", (req, res) => {
-    // TODO: connect controller
-    return res.status(501).json({ message: "Not implemented" });
-});
+expensesRouter.get("/api/trips/:tripId/expenses", requireTripRole("Viewer"), listExpenses);
+expensesRouter.post("/api/trips/:tripId/expenses", requireTripRole("Editor"), validateBody(createExpenseDTO), createExpense);
+expensesRouter.put("/api/trips/:tripId/expenses/:expenseId", requireTripRole("Editor"), validateBody(updateExpenseDTO), updateExpense);
+expensesRouter.delete("/api/trips/:tripId/expenses/:expenseId", requireTripRole("Editor"), deleteExpense);
 
 export default expensesRouter;

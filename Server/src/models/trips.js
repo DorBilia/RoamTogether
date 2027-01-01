@@ -10,6 +10,10 @@ export const Trip = sequelize.define(
             primaryKey: true,
             autoIncrement: true,
         },
+        Name: {
+            type: DataTypes.STRING(100),
+            allowNull: false,
+        },
         Destination: {
             type: DataTypes.STRING(100),
             allowNull: false,
@@ -25,6 +29,10 @@ export const Trip = sequelize.define(
         Budget: {
             type: DataTypes.DECIMAL(10, 2),
             allowNull: true,
+        },
+        timezone: {
+            type: DataTypes.STRING(64),
+            allowNull: false,
         },
     },
     {

@@ -1,6 +1,7 @@
 import { DataTypes } from "sequelize";
 import { sequelize } from "./database.js";
 import { Item, ItemType } from "./items.js";
+import { Trip } from "./trips.js";
 
 export const Expense = sequelize.define(
     "Expense",
@@ -9,6 +10,14 @@ export const Expense = sequelize.define(
             type: DataTypes.INTEGER,
             primaryKey: true,
             autoIncrement: true,
+        },
+        TripId: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            references: {
+                model: Trip,
+                key: "Id",
+            },
         },
         type: {
             type: DataTypes.INTEGER,
@@ -45,6 +54,9 @@ export const Expense = sequelize.define(
         timestamps: false,
     }
 );
+
+Trip.hasMany(Expense, { foreignKey: "TripId", onDelete: "CASCADE" });
+Expense.belongsTo(Trip, { foreignKey: "TripId" });
 
 ItemType.hasMany(Expense, { foreignKey: "type", onDelete: "RESTRICT" });
 Expense.belongsTo(ItemType, { foreignKey: "type", onDelete: "RESTRICT" });

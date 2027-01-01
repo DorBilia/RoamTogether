@@ -10,6 +10,8 @@ export const sequelize = new Sequelize(
         dialect: "mysql",
         dialectOptions: {
             decimalNumbers: true,
+            // MySQL 8 password login without TLS, safe only on the local machine
+            allowPublicKeyRetrieval: ["localhost", "127.0.0.1"].includes(process.env.MYSQL_HOST),
         },
         pool: {
             max: 10,

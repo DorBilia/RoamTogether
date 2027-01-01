@@ -1,21 +1,25 @@
 import { z } from "zod";
+import { priceSchema, timeZoneSchema } from "./items.js";
 
-const MAX_DECIMAL_10_2 = 99999999.99;
+const tripFields = z.object({
+    name: z.string().trim().min(1, "Name is required").max(100),
+    destination: z.string().trim().min(1, "Destination is required").max(100),
+    start_date: z.iso.date(),
+    end_date: z.iso.date(),
+    budget: priceSchema.nullish(),
+    timezone: timeZoneSchema,
+});
 
-const tripBodySchema = z
-    .object({
-        destination: z.string().trim().min(1, "Destination is required").max(100),
-        start_date: z.iso.date(),
-        end_date: z.iso.date(),
-        budget: z.number().nonnegative().max(MAX_DECIMAL_10_2).nullable().optional(),
-    })
-    .refine((data) => data.end_date >= data.start_date, {
-        message: "end_date must be on or after start_date",
-        path: ["end_date"],
-    });
+const endsAfterStart = (data) => data.end_date >= data.start_date;
+const dateOrderError = {
+    message: "end_date must be on or after start_date",
+    path: ["end_date"],
+};
 
 /** Validates `POST /api/trips` payloads against the `trips` ERD table. */
-export const createTripDTO = tripBodySchema;
+export const createTripDTO = tripFields.refine(endsAfterStart, dateOrderError);
 
 /** Validates `PUT /api/trips/:tripId` payloads against the `trips` ERD table. */
-export const updateTripDTO = tripBodySchema;
+export const updateTripDTO = tripFields
+    .partial({ timezone: true })
+    .refine(endsAfterStart, dateOrderError);
