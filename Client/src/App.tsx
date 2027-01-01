@@ -3,12 +3,12 @@ import { AppLayout, PageContainer } from './components/AppLayout'
 import { RequireGuest, RequireSession } from './components/RouteGuards'
 import { AddExpensePage } from './pages/AddExpensePage'
 import { AddItemPage } from './pages/AddItemPage'
-import { ComingSoonPage } from './pages/ComingSoonPage'
 import { CreateTripPage } from './pages/CreateTripPage'
 import { EditExpensePage } from './pages/EditExpensePage'
 import { ExpensesPage } from './pages/ExpensesPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
+import { MembersPage } from './pages/MembersPage'
 import { SignupPage } from './pages/SignupPage'
 import { TripPage } from './pages/TripPage'
 
@@ -29,7 +29,7 @@ function App() {
               <Route path="/trips/:tripId/expenses" element={<ExpensesPage />} />
               <Route path="/trips/:tripId/expenses/create" element={<AddExpensePage />} />
               <Route path="/trips/:tripId/expenses/:expenseId/edit" element={<EditExpensePage />} />
-              <Route path="/trips/:tripId/members" element={<ComingSoonPage title="Members" />} />
+              <Route path="/trips/:tripId/members" element={<MembersPage />} />
             </Route>
             <Route path="/trips/:tripId" element={<TripPage />} />
           </Route>

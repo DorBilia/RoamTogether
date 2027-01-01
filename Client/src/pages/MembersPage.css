@@ -1,0 +1,151 @@
+.role-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.role-guide li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.role-guide p {
+  display: grid;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.role-guide strong {
+  color: var(--text-strong);
+}
+
+.role-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+}
+
+.member-list,
+.add-member {
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.member-list h2,
+.add-member h2 {
+  font-size: 1.0625rem;
+  color: var(--text-strong);
+}
+
+.member-list h2 {
+  padding: 1rem 1.25rem;
+}
+
+.member-list h2 span {
+  margin-left: 0.25rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.member-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.member-email {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--text-strong);
+}
+
+.member-email span {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.member-role {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-strong);
+}
+
+.member-role:disabled {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.member-row .field-error {
+  flex-basis: 100%;
+}
+
+.add-member {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.add-member-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem auto;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+/* Lines the button up with the inputs, below the labels */
+.add-member-fields .button-primary {
+  margin-top: 1.9375rem;
+}
+
+.member-note {
+  padding: 0.875rem 1rem;
+  border: 1px solid #f0b100;
+  border-radius: 12px;
+  background: #fefce8;
+  font-size: 0.9375rem;
+  color: #874b00;
+}
+
+@media (max-width: 40rem) {
+  .add-member-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .add-member-fields .button-primary {
+    margin-top: 0;
+  }
+
+  .member-email {
+    flex-basis: calc(100% - 3rem);
+  }
+
+  .member-role {
+    margin-left: auto;
+  }
+}
