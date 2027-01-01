@@ -101,6 +101,7 @@ export async function updateItem(req, res) {
     const item = await findTripItem(req);
     const fields = await toItemFields(req.body);
     const { item_type_id: type, price, currency, title } = req.body;
+    const oldTitle = item.Title;
 
     await sequelize.transaction(async (transaction) => {
         await item.update(fields, { transaction });
@@ -108,7 +109,8 @@ export async function updateItem(req, res) {
         if (price == null) {
             await item.Expense?.destroy({ transaction });
         } else if (item.Expense) {
-            await item.Expense.update({ type, amount: price, currency }, { transaction });
+            const description = item.Expense.description === oldTitle ? title : item.Expense.description;
+            await item.Expense.update({ type, amount: price, currency, description }, { transaction });
         } else {
             await Expense.create(
                 { TripId: req.tripId, type, item: item.Id, amount: price, currency, description: title },

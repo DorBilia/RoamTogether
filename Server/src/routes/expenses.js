@@ -1,10 +1,18 @@
 import { Router } from "express";
-import { createExpense, deleteExpense, listExpenses, updateExpense } from "../controllers/expenses.js";
-import { requireTripRole } from "../middleware/auth.js";
+import {
+    createExpense,
+    deleteExpense,
+    getCurrencyRate,
+    listExpenses,
+    updateExpense,
+} from "../controllers/expenses.js";
+import { authenticate, requireTripRole } from "../middleware/auth.js";
 import { validateBody } from "../middleware/validate.js";
 import { createExpenseDTO, updateExpenseDTO } from "./DTO/expenses.js";
 
 export const expensesRouter = Router();
+
+expensesRouter.get("/api/rates/:currency", authenticate, getCurrencyRate);
 
 expensesRouter.get("/api/trips/:tripId/expenses", requireTripRole("Viewer"), listExpenses);
 expensesRouter.post("/api/trips/:tripId/expenses", requireTripRole("Editor"), validateBody(createExpenseDTO), createExpense);

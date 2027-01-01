@@ -427,7 +427,8 @@
                 "exec": [
                   "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"contains the trip\", () => pm.expect(body.map((t) => t.id)).to.include(pm.collectionVariables.get(\"tripId\")));"
+                  "pm.test(\"contains the trip\", () => pm.expect(body.map((t) => t.id)).to.include(pm.collectionVariables.get(\"tripId\")));",
+                  "pm.test(\"counts members\", () => pm.expect(body.find((t) => t.id === pm.collectionVariables.get(\"tripId\")).member_count).to.eql(1));"
                 ]
               }
             }
@@ -1475,6 +1476,39 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Renamed item renames its expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"new title\", () => pm.expect(body.expenses.map((e) => e.description)).to.include(\"טיסה לרומא\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trips/{{tripId}}/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trips",
+                "{{tripId}}",
+                "expenses"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1907,6 +1941,68 @@
     {
       "name": "Expenses",
       "item": [
+        {
+          "name": "Exchange rate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"fixed rate\", () => pm.expect(body).to.eql({ currency: \"EUR\", rate: 4 }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/EUR",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "EUR"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Exchange rate - unsupported currency",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/ZZZ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "ZZZ"
+              ]
+            }
+          },
+          "response": []
+        },
         {
           "name": "Create budget trip",
           "event": [

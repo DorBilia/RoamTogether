@@ -1,0 +1,116 @@
+.trip-hero {
+  background: #0d4650;
+  color: #cfe3e5;
+}
+
+.trip-hero-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 69rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem;
+}
+
+.trip-hero-text {
+  min-width: 0;
+}
+
+.trip-hero h1 {
+  margin: 0.5rem 0;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+
+.trip-hero .back-link {
+  color: inherit;
+}
+
+.trip-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+}
+
+.trip-hero :focus-visible {
+  outline-color: #fff;
+}
+
+.trip-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.trip-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.trip-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17.5rem;
+  align-items: start;
+  gap: 2rem;
+}
+
+.itinerary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.itinerary-heading h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--text-strong);
+}
+
+.itinerary-pills {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pill-warning {
+  border-color: #f0b100;
+  background: #fefce8;
+  color: #874b00;
+}
+
+.trip-side {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 56rem) {
+  .trip-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

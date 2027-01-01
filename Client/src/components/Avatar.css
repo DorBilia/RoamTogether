@@ -1,0 +1,35 @@
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.avatar-0 {
+  background: #fef3c6;
+  color: #973c00;
+}
+
+.avatar-1 {
+  background: #dff2fe;
+  color: #00598a;
+}
+
+.avatar-2 {
+  background: #ede9fe;
+  color: #5d0ec0;
+}
+
+.avatar-3 {
+  background: #d0fae5;
+  color: #006045;
+}
+
+.avatar-4 {
+  background: #ffe4e6;
+  color: #a50036;
+}

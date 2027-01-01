@@ -1,0 +1,24 @@
+.price-inputs {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+}
+
+.field .price-inputs select {
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+}
+
+.field .price-inputs input {
+  border-radius: 0 12px 12px 0;
+}
+
+.price-inputs :focus-visible {
+  position: relative;
+}
+
+.price-rate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}

@@ -1,0 +1,39 @@
+.auth-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.auth-page > .brand {
+  align-self: flex-start;
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 25rem;
+  margin: clamp(1rem, 12svh, 8rem) auto auto;
+  padding: 2rem 0;
+}
+
+.auth-subtitle {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.auth-panel .button-primary {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.auth-footer {
+  margin-top: 1.75rem;
+  text-align: center;
+  color: var(--text-muted);
+}

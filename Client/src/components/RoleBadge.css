@@ -1,0 +1,21 @@
+.role-badge {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.role-admin {
+  background: #f5f3ff;
+  color: #7008e7;
+}
+
+.role-editor {
+  background: #f0f9ff;
+  color: #0069a8;
+}
+
+.role-viewer {
+  background: #f1f5f9;
+  color: #45556c;
+}
