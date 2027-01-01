@@ -2,21 +2,11 @@ import { Download, FileText, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { ApiError, downloadFile } from '../api'
 import { FLIGHT_TYPE_ID, getItemType } from '../itemTypes'
+import { dateOf, formatDay, formatTime } from '../localTime'
 import { formatMoney } from '../money'
 import { zoneCity } from '../timeZones'
 import type { Conflict, Item } from '../trips'
 import './Timeline.css'
-
-const dayFormat = new Intl.DateTimeFormat('en-US', {
-  weekday: 'short',
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-})
-
-// Local times arrive without a zone, so they are read and shown as UTC to keep them unchanged
-const formatDay = (local: string) => dayFormat.format(new Date(`${local}Z`))
-const formatTime = (local: string) => local.slice(11, 16)
 
 function formatDuration(minutes: number) {
   const hours = Math.floor(minutes / 60)
@@ -34,7 +24,7 @@ function describeConflict(first: Item, minutes: number) {
 function ItemTime({ item, tripZone }: { item: Item; tripZone: string }) {
   const hasEnd = item.end_utc !== item.start_utc
   const changesZone = item.start_tz !== item.end_tz
-  const endsOtherDay = item.end_local.slice(0, 10) !== item.start_local.slice(0, 10)
+  const endsOtherDay = dateOf(item.end_local) !== dateOf(item.start_local)
 
   return (
     <div className="item-time">

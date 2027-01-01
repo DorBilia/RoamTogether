@@ -9,6 +9,7 @@ import { ExpensesPage } from './pages/ExpensesPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { MembersPage } from './pages/MembersPage'
+import { ProposalsPage } from './pages/ProposalsPage'
 import { SignupPage } from './pages/SignupPage'
 import { TripPage } from './pages/TripPage'
 
@@ -30,6 +31,7 @@ function App() {
               <Route path="/trips/:tripId/expenses/create" element={<AddExpensePage />} />
               <Route path="/trips/:tripId/expenses/:expenseId/edit" element={<EditExpensePage />} />
               <Route path="/trips/:tripId/members" element={<MembersPage />} />
+              <Route path="/trips/:tripId/proposals" element={<ProposalsPage />} />
             </Route>
             <Route path="/trips/:tripId" element={<TripPage />} />
           </Route>

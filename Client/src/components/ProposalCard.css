@@ -1,0 +1,138 @@
+.proposal {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.proposal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.proposal h2 {
+  min-width: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: var(--text-strong);
+}
+
+.proposal-status {
+  flex: none;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #45556c;
+}
+
+.proposal-passed {
+  background: #d0fae5;
+  color: #006045;
+}
+
+.proposal-approved {
+  background: #e6f2f1;
+  color: var(--accent-hover);
+}
+
+.proposal-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.proposal-details strong {
+  color: var(--text-strong);
+}
+
+.proposal-author {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+.proposal-progress {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.625rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.proposal-bar {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9eef4;
+}
+
+.proposal-bar div {
+  height: 100%;
+  border-radius: 999px;
+  background: #009689;
+  transition: width 200ms ease-out;
+}
+
+.proposal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.proposal-actions .button-primary {
+  min-height: 2.5rem;
+  margin-left: auto;
+}
+
+.vote-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.vote-button span {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.vote-button:hover:not(:disabled) {
+  background: var(--background);
+}
+
+.vote-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #e6f2f1;
+  color: var(--accent-hover);
+}
+
+.vote-against[aria-pressed='true'] {
+  border-color: var(--danger);
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.vote-button[aria-pressed='true'] span {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proposal-bar div {
+    transition: none;
+  }
+}

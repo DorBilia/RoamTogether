@@ -1,4 +1,4 @@
-import { Calendar, ChevronLeft, MapPin, Plus, ReceiptText, TriangleAlert, Users } from 'lucide-react'
+import { Calendar, ChevronLeft, Lightbulb, MapPin, Plus, ReceiptText, TriangleAlert, Users } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { BudgetCard } from '../components/BudgetCard'
@@ -67,6 +67,10 @@ export function TripPage() {
             <Link to={`/trips/${trip.id}/expenses`} className="button-secondary">
               <ReceiptText size={18} aria-hidden />
               Expenses
+            </Link>
+            <Link to={`/trips/${trip.id}/proposals`} className="button-secondary">
+              <Lightbulb size={18} aria-hidden />
+              Proposals
             </Link>
             {canEdit && (
               <>

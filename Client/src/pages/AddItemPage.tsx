@@ -4,12 +4,12 @@ import { ApiError, request, uploadFile } from '../api'
 import { SelectField, TextAreaField, TextField } from '../components/Field'
 import { FilePicker } from '../components/FilePicker'
 import { PriceField } from '../components/PriceField'
-import { TimeZoneField } from '../components/TimeZoneField'
+import { TimeFields } from '../components/TimeFields'
 import { TripScreen } from '../components/TripScreen'
 import { focusFirstError, getInput, readForm } from '../forms'
 import { FLIGHT_TYPE_ID, ITEM_TYPES, STAY_TYPE_ID } from '../itemTypes'
 import { AMOUNT_ERROR } from '../money'
-import { localToUtc } from '../timeZones'
+import { TIME_FIELDS, toTimeBody, validateTimes } from '../timeRange'
 import type { Item, Trip } from '../trips'
 import '../components/FormCard.css'
 
@@ -17,19 +17,12 @@ const FIELDS = [
   'item_type_id',
   'title',
   'description',
-  'start_date',
-  'start_time',
-  'start_tz',
-  'end_date',
-  'end_time',
-  'end_tz',
+  ...TIME_FIELDS,
   'price',
   'currency',
 ] as const
 type Values = Record<(typeof FIELDS)[number], string>
 type Errors = Partial<Record<keyof Values | 'form', string>>
-
-const SKIPPED_TIME_ERROR = "This time doesn't exist on that date, because the clocks move forward"
 
 const isFlight = (typeId: string) => Number(typeId) === FLIGHT_TYPE_ID
 
@@ -38,58 +31,27 @@ function toItemBody(values: Values) {
     item_type_id: Number(values.item_type_id),
     title: values.title,
     description: values.description || null,
-    start_local: `${values.start_date}T${values.start_time}`,
-    start_tz: values.start_tz,
-    end_local: values.end_time ? `${values.end_date}T${values.end_time}` : null,
-    end_tz: values.end_tz || values.start_tz,
+    ...toTimeBody(values),
     price: values.price ? Number(values.price) : null,
     currency: values.price ? values.currency : null,
   }
 }
 
 function validate(form: HTMLFormElement, values: Values): Errors {
-  const flight = isFlight(values.item_type_id)
-  const errors: Errors = {}
+  const errors: Errors = validateTimes(form, values, isFlight(values.item_type_id))
   if (!values.item_type_id) errors.item_type_id = 'Choose an item type'
   if (!values.title) errors.title = 'Give the item a title'
-  if (!values.start_date) errors.start_date = 'Choose a date'
-  if (!values.start_time) errors.start_time = 'Enter a time'
-  if (!values.start_tz) errors.start_tz = 'Choose a time zone'
-  if (!values.end_time) {
-    if (flight) errors.end_time = 'Enter the landing time'
-    else if (getInput(form, 'end_time').validity.badInput) errors.end_time = 'Enter the full time'
-    else if (values.end_date !== values.start_date) errors.end_time = 'Enter an end time'
-  }
-  if (flight && !values.end_tz) errors.end_tz = 'Choose a time zone'
   if (!getInput(form, 'price').validity.valid) errors.price = AMOUNT_ERROR
-
-  if (errors.start_date || errors.start_time || errors.start_tz || errors.end_time || errors.end_tz) return errors
-
-  const { start_local, start_tz, end_local, end_tz } = toItemBody(values)
-  const start = localToUtc(start_local, start_tz)
-  const end = end_local ? localToUtc(end_local, end_tz) : start
-  if (start === undefined) errors.start_time = SKIPPED_TIME_ERROR
-  else if (end === undefined) errors.end_time = SKIPPED_TIME_ERROR
-  else if (end < start) {
-    errors.end_time = flight
-      ? 'The flight lands before it departs. Check the times and time zones'
-      : "The item can't end before it starts"
-  }
   return errors
 }
 
 function AddItemForm({ trip }: { trip: Trip }) {
   const navigate = useNavigate()
   const [typeId, setTypeId] = useState('')
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
   const [files, setFiles] = useState<File[]>([])
   const [savedId, setSavedId] = useState<number>()
   const [errors, setErrors] = useState<Errors>({})
   const [pending, setPending] = useState(false)
-
-  const flight = isFlight(typeId)
-  const suggestedZones = [...new Set([trip.timezone, Intl.DateTimeFormat().resolvedOptions().timeZone])]
 
   // After a failed upload the item already exists, so saving again updates it
   async function saveItem(values: Values) {
@@ -169,69 +131,7 @@ function AddItemForm({ trip }: { trip: Trip }) {
       <TextField label="Title" name="title" maxLength={100} autoComplete="off" error={errors.title} />
       <TextAreaField label="Description (optional)" name="description" rows={3} error={errors.description} />
 
-      <div className="form-row">
-        <TextField
-          label={flight ? 'Departure date' : 'Start date'}
-          name="start_date"
-          type="date"
-          min={trip.start_date}
-          max={trip.end_date}
-          value={startDate}
-          onChange={(event) => setStartDate(event.target.value)}
-          error={errors.start_date}
-        />
-        <TextField
-          label={flight ? 'Departure time' : 'Start time'}
-          name="start_time"
-          type="time"
-          error={errors.start_time}
-        />
-      </div>
-      {flight && (
-        <TimeZoneField
-          key="departure"
-          label="Departure time zone"
-          name="start_tz"
-          suggested={suggestedZones}
-          error={errors.start_tz}
-        />
-      )}
-      <div className="form-row">
-        <TextField
-          label={flight ? 'Landing date' : 'End date'}
-          name="end_date"
-          type="date"
-          min={startDate}
-          value={endDate || startDate}
-          onChange={(event) => setEndDate(event.target.value)}
-          error={errors.end_date}
-        />
-        <TextField
-          label={flight ? 'Landing time' : 'End time (optional)'}
-          name="end_time"
-          type="time"
-          error={errors.end_time}
-        />
-      </div>
-      {flight ? (
-        <TimeZoneField
-          key="landing"
-          label="Landing time zone"
-          name="end_tz"
-          suggested={suggestedZones}
-          error={errors.end_tz}
-        />
-      ) : (
-        <TimeZoneField
-          key="single"
-          label="Time zone"
-          name="start_tz"
-          defaultValue={trip.timezone}
-          suggested={suggestedZones}
-          error={errors.start_tz}
-        />
-      )}
-
+      <TimeFields trip={trip} flight={isFlight(typeId)} errors={errors} />
       <PriceField label="Price (optional)" error={errors.price} />
       <FilePicker files={files} onChange={setFiles} />
 

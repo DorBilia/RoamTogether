@@ -70,6 +70,22 @@ export interface ExpenseReport extends BudgetSummary {
   categories: { item_type_id: number; total: number }[]
 }
 
+export interface Proposal {
+  id: number
+  created_by: number
+  title: string
+  start_local: string
+  end_local: string
+  start_tz: string
+  est_price: number | null
+  currency: string | null
+  status: 'open' | 'passed' | 'approved'
+  votes_for: number
+  votes_against: number
+  votes_needed: number
+  my_vote: 1 | -1 | null
+}
+
 export const ROLE_LABELS: Record<Role, string> = {
   Admin: 'Manager',
   Editor: 'Editor',
